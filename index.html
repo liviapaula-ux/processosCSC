@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Centralização - CSC</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; color: #333; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 5px;}
+        p.subtitle { text-align: center; color: #666; font-size: 1.1em; margin-bottom: 30px; }
+        
+        .kanban-board { display: flex; gap: 20px; align-items: flex-start; justify-content: center;}
+        .kanban-column { flex: 1; max-width: 450px; border-radius: 8px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        
+        /* Cores das Colunas (Oportunidades) */
+        .col-internalizar { background-color: #e8f5e9; border-top: 5px solid #4CAF50; }
+        .col-corretora { background-color: #e3f2fd; border-top: 5px solid #2196F3; }
+        .col-descontinuar { background-color: #ffebee; border-top: 5px solid #f44336; }
+        
+        .column-title { text-align: center; font-size: 1.3em; font-weight: bold; margin-bottom: 20px; color: #333;}
+        .macro-group { margin-bottom: 20px; background: rgba(255,255,255,0.4); padding: 10px; border-radius: 6px;}
+        .macro-title { font-size: 1.1em; font-weight: bold; color: #444; border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 12px; text-transform: uppercase;}
+        
+        /* Cartões de Microprocessos */
+        .card { background-color: #fff; border-radius: 6px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-left: 5px solid #999; }
+        .card.baixa { border-left-color: #4CAF50; } /* Verde para Fácil */
+        .card.media { border-left-color: #FFC107; } /* Amarelo para Médio */
+        .card.alta { border-left-color: #f44336; }  /* Vermelho para Difícil */
+        
+        .card-title { font-weight: bold; font-size: 1em; margin: 0 0 8px 0; color: #222;}
+        .card-detail { font-size: 0.85em; color: #555; margin: 4px 0; }
+        .badge { display: inline-block; padding: 3px 6px; border-radius: 4px; background: #eee; font-size: 0.8em; margin-right: 5px; font-weight: bold; border: 1px solid #ddd;}
+    </style>
+</head>
+<body>
+
+    <h1>Estratégia de Centralização de Processos (CSC)</h1>
+    <p class="subtitle">Visão em Quadro Kanban. A cor lateral do cartão indica a Dificuldade (Verde: Baixa | Amarelo: Média | Vermelho: Alta).</p>
+
+    <div class="kanban-board">
+        <div class="kanban-column col-internalizar">
+            <div class="column-title">🟢 Internalizar / Automatizar no CSC</div>
+            <div class="macro-group">
+                <div class="macro-title">Admissão</div>
+                <div class="card baixa">
+                    <p class="card-title">Onboarding</p>
+                    <p class="card-detail"><strong>Como:</strong> AI</p>
+                    <p class="card-detail"><span class="badge">Tempo: 2 meses</span> <span class="badge">Dificuldade: Baixo</span></p>
+                </div>
+                <div class="card baixa">
+                    <p class="card-title">Liberação VA/VR no momento da admissão</p>
+                    <p class="card-detail"><strong>Como:</strong> Agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Baixo</span></p>
+                </div>
+                <div class="card baixa">
+                    <p class="card-title">Eleição de admissão - efetividade</p>
+                    <p class="card-detail"><strong>Como:</strong> Agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 2 meses</span> <span class="badge">Dificuldade: Baixo</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Demissões</div>
+                <div class="card baixa">
+                    <p class="card-title">Atualizações base</p>
+                    <p class="card-detail"><strong>Como:</strong> Agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 2 meses</span> <span class="badge">Dificuldade: Baixo</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Atendimento</div>
+                <div class="card baixa">
+                    <p class="card-title">Tickets de saúde</p>
+                    <p class="card-detail"><strong>Como:</strong> Contínuo</p>
+                    <p class="card-detail"><span class="badge">Tempo: 2 meses</span> <span class="badge">Dificuldade: Baixo</span></p>
+                </div>
+                <div class="card baixa">
+                    <p class="card-title">Tickets em geral</p>
+                    <p class="card-detail"><strong>Como:</strong> Contínuo</p>
+                    <p class="card-detail"><span class="badge">Tempo: 2 meses</span> <span class="badge">Dificuldade: Baixo</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Folha</div>
+                <div class="card media">
+                    <p class="card-title">Envio LANCA</p>
+                    <p class="card-detail"><strong>Como:</strong> Sistema x integração</p>
+                    <p class="card-detail"><span class="badge">Tempo: 1 mês</span> <span class="badge">Dificuldade: Médio</span></p>
+                </div>
+                <div class="card media">
+                    <p class="card-title">Envio LANCA Benfin</p>
+                    <p class="card-detail"><strong>Como:</strong> Sistema x integração</p>
+                    <p class="card-detail"><span class="badge">Tempo: 1 mês</span> <span class="badge">Dificuldade: Médio</span></p>
+                </div>
+                <div class="card media">
+                    <p class="card-title">Envio LANCA Reembolsos</p>
+                    <p class="card-detail"><strong>Como:</strong> Sistema x integração</p>
+                    <p class="card-detail"><span class="badge">Tempo: 1 mês</span> <span class="badge">Dificuldade: Médio</span></p>
+                </div>
+                <div class="card media">
+                    <p class="card-title">Bate cadastral (relatórios)</p>
+                    <p class="card-detail"><strong>Como:</strong> Agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 4 meses</span> <span class="badge">Dificuldade: Médio</span></p>
+                </div>
+                <div class="card media">
+                    <p class="card-title">Bate cadastral (cargas)</p>
+                    <p class="card-detail"><strong>Como:</strong> Agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 4 meses</span> <span class="badge">Dificuldade: Médio</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Conferências</p>
+                    <p class="card-detail"><strong>Como:</strong> Agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 2 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Solicitações</div>
+                <div class="card alta">
+                    <p class="card-title">Reembolso idiomas</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Reembolso trans</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Reembolso PDI</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Pagamentos</div>
+                <div class="card alta">
+                    <p class="card-title">Recebimento de NFs e boletos</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Programação de pagamentos</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Execução de pagamentos</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Saldos de pedidos</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Controle mensal</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Fechamentos mensais</div>
+                <div class="card alta">
+                    <p class="card-title">Custo real</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">TAX VA/VR</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Controles benefícios</p>
+                    <p class="card-detail"><strong>Como:</strong> Processo x agente x sistema</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="kanban-column col-corretora">
+            <div class="column-title">🔵 Manter na Corretora (Governança)</div>
+            <div class="macro-group">
+                <div class="macro-title">Admissão</div>
+                <div class="card alta">
+                    <p class="card-title">Inclusão Plano de saúde</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Inclusão Demais Fornecedores</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Demissões</div>
+                <div class="card alta">
+                    <p class="card-title">Programações de desligamentos saúde</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Fechamentos mensais</div>
+                <div class="card alta">
+                    <p class="card-title">Movimentos fornecedores</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+            <div class="macro-group">
+                <div class="macro-title">Movimentações</div>
+                <div class="card alta">
+                    <p class="card-title">Plano de Saúde </p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Plano Odontologico</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Seguro de Vida</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Farmácia / Medicamento</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Mobilidade comercial</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Gympass</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Cultura</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Mobilidade</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Optum</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Meu Pet</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Ifamily</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Travel cash</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">VT</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+                <div class="card alta">
+                    <p class="card-title">Ajuda de Custo</p>
+                    <p class="card-detail"><strong>Como:</strong> Manter na corretora</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: Alto</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="kanban-column col-descontinuar">
+            <div class="column-title">🔴 Descontinuar</div>
+            <div class="macro-group">
+                <div class="macro-title">Demissões</div>
+                <div class="card ">
+                    <p class="card-title">Rescisões complementares (reembolso)</p>
+                    <p class="card-detail"><strong>Como:</strong> -</p>
+                    <p class="card-detail"><span class="badge">Tempo: 6 meses</span> <span class="badge">Dificuldade: -</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
